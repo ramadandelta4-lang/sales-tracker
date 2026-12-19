@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أرقام المبيعات</title>
+<meta name="description" content="متابعة أرقام مبيعات فكسوستادين ١٢٠ و١٨٠ وإيموكسيكلاف ١ جم شهرياً مع المستهدف والفارق ومجموع السنة.">
+<meta name="theme-color" content="#1e3358">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+:root{
+ --bg:#f7f2e8; --card:#fffdf8; --ink:#12233d; --muted:#7a7466; --line:#e7dfd1;
+ --brand:#1e3358; --brand-soft:#f1eade; --gold:#b98a2f; --good:#1e6b46; --danger:#a8342a;
+ --r:14px;
+}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.45;
+ font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+ -webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:8px 12px calc(22px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:8px 2px 10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--brand);display:flex;align-items:center;
+ justify-content:center;flex:0 0 auto}
+.logo svg{width:22px;height:22px;display:block}
+h1{margin:0;font-size:20px;font-weight:900;letter-spacing:-.3px}
+.ttl .en{display:block;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.yearbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 4px}
+.yearbar button{width:44px;height:40px;direction:ltr;border-radius:11px;border:1.5px solid var(--line);background:var(--card);
+ color:var(--ink);font:inherit;font-size:20px;font-weight:900;line-height:1;cursor:pointer}
+.yearbar button:active{background:var(--brand-soft)}
+.ychip{flex:1;text-align:center;font-size:14px;font-weight:900;color:var(--muted)}
+.ychip b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums;margin-inline-start:5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:12px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.shead b{font-size:15px;font-weight:900}
+.shead span{font-size:10.5px;font-weight:800;color:var(--muted)}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:7px 0;
+ border-top:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.srow:first-of-type{border-top:0}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.sname{min-width:0;font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sval{font-size:13px;font-weight:900}
+.sval small{font-size:10px;font-weight:800;color:var(--muted);margin-inline-start:3px}
+.spct{font-size:12.5px;font-weight:900;min-width:46px;text-align:left}
+.sbar{grid-column:1/-1;height:5px;border-radius:3px;background:var(--brand-soft);overflow:hidden;margin:1px 0 2px}
+.sbar i{display:block;height:100%;border-radius:3px;background:var(--brand)}
+.prod{padding:0;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 12px 10px}
+.tag{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+ font-size:13px;font-weight:900;color:#fffdf8;flex:0 0 auto;letter-spacing:-.5px}
+.tag.navy{background:var(--brand)}
+.tag.gold{background:var(--gold)}
+.tag.teal{background:var(--good)}
+.pn{min-width:0}
+.pn b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-.2px}
+.pn .en{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.3px;margin-top:1px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 10px}
+.trow label{font-size:12.5px;font-weight:800;color:var(--muted)}
+.tin{position:relative;display:flex;align-items:center}
+.tin input{width:96px;text-align:center;font:inherit;font-size:16px;font-weight:900;color:var(--ink);
+ background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:7px 26px;min-height:40px;
+ appearance:none;-webkit-appearance:none;font-variant-numeric:tabular-nums}
+.tin input:focus{outline:none;border-color:var(--brand);background:var(--card)}
+.tin span{position:absolute;inset-inline-start:8px;font-size:10px;font-weight:900;color:var(--muted);pointer-events:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 10px}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;min-width:0}
+.st{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:7px 9px}
+.st span{font-size:11px;font-weight:800;color:var(--muted);white-space:nowrap}
+.st b{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.good{color:var(--good)} .bad{color:var(--danger)} .none{color:var(--muted)}
+.st b,.sval b,.spct,.mp,.md,.tot,.ty,.pc,.df{direction:ltr;unicode-bidi:isolate}
+.bar{height:7px;background:var(--brand-soft);margin:0 12px 4px;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px}
+.bar i.gold{background:var(--gold)} .bar i.teal{background:var(--good)}
+.months{padding:4px 12px 12px}
+.mh{font-size:11px;font-weight:900;color:var(--muted);margin:2px 0 4px;display:flex;justify-content:space-between}
+.mr{display:grid;grid-template-columns:56px 118px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;padding:2px 0}
+.mr.cur .mn{color:var(--gold)}
+.mn{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.mr.cur .mn::after{content:" •"}
+.mr input{width:100%;text-align:center;font:inherit;font-size:14.5px;font-weight:900;color:var(--ink);
+ background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:4px;min-height:33px;
+ appearance:none;-webkit-appearance:none;font-variant-numeric:tabular-nums}
+.mr input:focus{outline:none;border-color:var(--brand);background:var(--card)}
+.mr input::-webkit-outer-spin-button,.mr input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mp{font-size:11.5px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.md{font-size:11.5px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.note{font-size:11px;font-weight:800;color:var(--muted);margin:10px 2px 0;line-height:1.5}
+.foot{display:flex;gap:8px;margin-top:14px}
+.foot button{flex:1;min-height:44px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);
+ color:var(--ink);font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.foot button:active{background:var(--brand-soft)}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;width:max-content;max-width:90%;
+ background:var(--brand);color:#fffdf8;font-size:12.5px;font-weight:900;padding:9px 16px;border-radius:999px;
+ opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="3" y="13" width="4" height="8" rx="1.2" fill="#b98a2f"/>
+        <rect x="10" y="8" width="4" height="13" rx="1.2" fill="#fffdf8"/>
+        <rect x="17" y="3" width="4" height="18" rx="1.2" fill="#b98a2f"/>
+      </svg>
+    </div>
+    <div class="ttl">
+      <h1>أرقام المبيعات</h1>
+      <span class="en">Sales Tracker</span>
+    </div>
+  </header>
+
+  <div class="yearbar">
+    <button id="prevY" aria-label="السنة السابقة">›</button>
+    <div class="ychip">سنة <b id="yLabel">2026</b></div>
+    <button id="nextY" aria-label="السنة التالية">‹</button>
+  </div>
+
+  <section class="card">
+    <div class="shead"><b>السنة حتى الآن</b><span id="sumNote">المستهدف × عدد الشهور</span></div>
+    <div id="summary"></div>
+  </section>
+
+  <div id="products"></div>
+
+  <p class="note">فكسوستادين ١٢٠ و١٨٠ منفصلين دايماً — كل تركيز لوحده. الأرقام بالعلبة.</p>
+
+  <div class="foot">
+    <button id="backup">نسخة احتياطية</button>
+    <button id="restore">استرجاع نسخة</button>
+    <input type="file" id="fileIn" accept="application/json,.json" hidden>
+  </div>
+
+  <p class="note" style="text-align:center">البيانات محفوظة على الموبايل نفسه — من غير حساب ولا نت.</p>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var P=[
+ {id:"f120",n:"فكسوستادين ١٢٠ مجم",e:"Fexostadin 120 mg",c:"navy",tag:"١٢٠"},
+ {id:"f180",n:"فكسوستادين ١٨٠ مجم",e:"Fexostadin 180 mg",c:"gold",tag:"١٨٠"},
+ {id:"emx", n:"إيموكسيكلاف ١ جم", e:"Emoxiclav 1 g",    c:"teal",tag:"١ جم"}
+];
+var M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var KEY="sales_v1";
+var now=new Date();
+var year=now.getFullYear();
+var db=load();
+var ui={};
+
+function load(){
+  try{var r=JSON.parse(localStorage.getItem(KEY)||"{}");
+    if(r&&r.years&&typeof r.years==="object")return r;}catch(e){}
+  return {years:{}};
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast("مش قادر أحفظ على الموبايل");}}
+function yd(y){
+  if(!db.years[y])db.years[y]={};
+  var o=db.years[y];
+  P.forEach(function(p){
+    if(!o[p.id]||typeof o[p.id]!=="object")o[p.id]={t:200,m:{}};
+    if(typeof o[p.id].t!=="number"||isNaN(o[p.id].t))o[p.id].t=200;
+    if(!o[p.id].m||typeof o[p.id].m!=="object")o[p.id].m={};
+  });
+  return o;
+}
+function elapsed(y){
+  var cy=now.getFullYear();
+  if(y<cy)return 12;
+  if(y>cy)return 0;
+  return now.getMonth()+1;
+}
+function num(v){var n=parseFloat(String(v).replace(/[^\d.\-]/g,""));return isFinite(n)?n:0;}
+function fmt(n){
+  var r=Math.round(n*100)/100;
+  return r.toLocaleString("en-US",{maximumFractionDigits:2});
+}
+function pct(q,t){return t>0?Math.round(q/t*100):null;}
+function cls(v){return v>0?"good":(v<0?"bad":"none");}
+function signed(v){return (v>0?"+":"")+fmt(v);}
+
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("on");
+  clearTimeout(toast._h);toast._h=setTimeout(function(){t.classList.remove("on");},1900);
+}
+
+function build(){
+  var d=yd(year);
+  document.getElementById("yLabel").textContent=year;
+  var el=elapsed(year);
+  document.getElementById("sumNote").textContent=el>0?("مستهدف "+el+" شهر"):"سنة جديدة";
+
+  /* الملخص */
+  var sum=document.getElementById("summary");
+  sum.innerHTML=P.map(function(p){
+    var o=d[p.id];
+    var tot=total(o.m), ty=o.t*el;
+    var pc=pct(tot,ty);
+    return '<div class="srow" data-s="'+p.id+'">'
+      +'<span class="dot" style="background:'+col(p.c)+'"></span>'
+      +'<span class="sname">'+p.n+'</span>'
+      +'<span class="sval"><b>'+fmt(tot)+'</b><small>علبة</small></span>'
+      +'<span class="spct '+(pc===null?"none":cls(tot-ty))+'">'+(pc===null?"—":pc+"%")+'</span>'
+      +'<div class="sbar"><i data-bar="'+p.id+'" style="width:'+barW(tot,ty)+'%;background:'+col(p.c)+'"></i></div>'
+      +'</div>';
+  }).join("");
+
+  /* كروت المنتجات */
+  var wrap=document.getElementById("products");
+  wrap.innerHTML=P.map(function(p){
+    var o=d[p.id];
+    var rows=M.map(function(name,i){
+      var m=i+1, q=(o.m[m]!==undefined&&o.m[m]!==null)?o.m[m]:"";
+      var cur=(year===now.getFullYear()&&m===now.getMonth()+1)?" cur":"";
+      return '<div class="mr'+cur+'" data-m="'+m+'" data-p="'+p.id+'">'
+        +'<span class="mn">'+name+'</span>'
+        +'<input class="q" inputmode="numeric" type="number" min="0" step="1" placeholder="—" value="'+q+'">'
+        +'<span class="mp">—</span><span class="md">—</span>'
+        +'</div>';
+    }).join("");
+    return '<section class="card prod" data-p="'+p.id+'">'
+      +'<div class="ph"><span class="tag '+p.c+'">'+p.tag+'</span>'
+      +'<div class="pn"><b>'+p.n+'</b><span class="en">'+p.e+'</span></div></div>'
+      +'<div class="trow"><label>المستهدف الشهري</label>'
+      +'<div class="tin"><input class="t" inputmode="numeric" type="number" min="0" step="1" value="'+o.t+'"><span>علبة</span></div></div>'
+      +'<div class="stats">'
+      +'<div class="st"><span>المجموع</span><b class="tot">0</b></div>'
+      +'<div class="st"><span>المستهدف حتى الآن</span><b class="ty">0</b></div>'
+      +'<div class="st"><span>النسبة من المستهدف</span><b class="pc">—</b></div>'
+      +'<div class="st"><span>الفارق</span><b class="df">—</b></div>'
+      +'</div>'
+      +'<div class="bar"><i class="'+p.c+'"></i></div>'
+      +'<div class="months"><div class="mh"><span>الشهر</span><span>الكمية / النسبة / الفارق</span></div>'+rows+'</div>'
+      +'</section>';
+  }).join("");
+
+  ui={};
+  P.forEach(function(p){
+    var card=wrap.querySelector('.prod[data-p="'+p.id+'"]');
+    ui[p.id]={card:card,tot:card.querySelector(".tot"),ty:card.querySelector(".ty"),
+      pc:card.querySelector(".pc"),df:card.querySelector(".df"),bar:card.querySelector(".bar i"),
+      rows:[].slice.call(card.querySelectorAll(".mr")),srow:sum.querySelector('[data-s="'+p.id+'"]')};
+  });
+  update();
+}
+
+function col(c){return c==="gold"?"#b98a2f":(c==="teal"?"#1e6b46":"#1e3358");}
+function barW(tot,ty){if(!(ty>0))return 0;var w=Math.round(tot/ty*100);return w>100?100:(w<0?0:w);}
+function total(m){var s=0;Object.keys(m).forEach(function(k){var v=m[k];if(typeof v==="number"&&isFinite(v))s+=v;});return s;}
+
+function update(){
+  var d=yd(year), el=elapsed(year);
+  P.forEach(function(p){
+    var o=d[p.id], u=ui[p.id];
+    if(!u)return;
+    var tot=total(o.m), ty=o.t*el, pc=pct(tot,ty), df=tot-ty;
+    u.tot.textContent=fmt(tot);
+    u.ty.textContent=fmt(ty);
+    u.pc.textContent=(pc===null||tot===0?"—":pc+"%");
+    u.pc.className="pc "+(pc===null||tot===0?"none":cls(df));
+    u.df.textContent=(el>0&&tot!==0?signed(df):"—");
+    u.df.className="df "+(el>0&&tot!==0?cls(df):"none");
+    u.bar.style.width=barW(tot,ty)+"%";
+    u.rows.forEach(function(row){
+      var m=+row.getAttribute("data-m");
+      var raw=o.m[m];
+      var q=(typeof raw==="number"&&isFinite(raw))?raw:0;
+      var has=(typeof raw==="number"&&isFinite(raw));
+      var p1=row.querySelector(".mp"), d1=row.querySelector(".md");
+      var pp=pct(q,o.t);
+      p1.textContent=(has&&pp!==null)?pp+"%":"—";
+      p1.className="mp "+(has&&pp!==null?cls(q-o.t):"none");
+      d1.textContent=has?signed(q-o.t):"—";
+      d1.className="md "+(has?cls(q-o.t):"none");
+    });
+    if(u.srow){
+      u.srow.querySelector(".sval b").textContent=fmt(tot);
+      var sp=u.srow.querySelector(".spct");
+      sp.textContent=(pc===null||tot===0?"—":pc+"%");
+      sp.className="spct "+(pc===null||tot===0?"none":cls(df));
+      u.srow.querySelector(".sbar i").style.width=barW(tot,ty)+"%";
+    }
+  });
+}
+
+document.addEventListener("input",function(ev){
+  var t=ev.target;
+  if(!t)return;
+  var card=t.closest?t.closest(".prod"):null;
+  if(!card)return;
+  var pid=card.getAttribute("data-p"), d=yd(year), o=d[pid];
+  if(t.classList.contains("q")){
+    var m=+t.closest(".mr").getAttribute("data-m");
+    var v=num(t.value);
+    if(t.value.trim()==="")delete o.m[m]; else o.m[m]=v;
+    persist();update();
+  } else if(t.classList.contains("t")){
+    var tv=num(t.value);
+    o.t=tv>0?tv:0;
+    persist();update();
+  }
+});
+
+document.getElementById("prevY").addEventListener("click",function(){year--;build();});
+document.getElementById("nextY").addEventListener("click",function(){year++;build();});
+
+document.getElementById("backup").addEventListener("click",function(){
+  try{
+    var blob=new Blob([JSON.stringify(db)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="sales-backup-"+year+".json";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+    toast("اتنزلت النسخة الاحتياطية");
+  }catch(e){toast("النسخة مش اتنزلت");}
+});
+
+document.getElementById("restore").addEventListener("click",function(){
+  document.getElementById("fileIn").click();
+});
+document.getElementById("fileIn").addEventListener("change",function(ev){
+  var f=ev.target.files&&ev.target.files[0];
+  if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var obj=JSON.parse(String(r.result));
+      if(!obj||!obj.years)throw 0;
+      if(!confirm("هيتم استرجاع البيانات من النسخة الاحتياطية وتغيير الأرقام الحالية. تمام؟"))return;
+      db=obj;persist();build();toast("اترجعت البيانات");
+    }catch(e){toast("الملف مش نسخة احتياطية صحيحة");}
+  };
+  r.readAsText(f);
+  ev.target.value="";
+});
+
+build();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+})();
+</script>
+</body>
+</html>
